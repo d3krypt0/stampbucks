@@ -67,7 +67,7 @@ export async function validateAndConsumeRedemptionToken(
   const supabase = createServiceClient()
   const { data, error } = await supabase
     .from('redemption_tokens')
-    .select('*, loyalty_cards(*, cafes(*))')
+    .select('*')
     .eq('token', token)
     .single()
 
@@ -75,8 +75,19 @@ export async function validateAndConsumeRedemptionToken(
   if (data.used_at) return { valid: false, reason: 'Token already used' }
   if (new Date(data.expires_at) < new Date()) return { valid: false, reason: 'Token expired' }
 
-  const card = data.loyalty_cards as { cafe_id: string; cafes: { reward_name: string } }
+  const { data: card } = await supabase
+    .from('loyalty_cards')
+    .select('cafe_id')
+    .eq('id', data.loyalty_card_id)
+    .single()
+
   if (card?.cafe_id !== cafeId) return { valid: false, reason: 'Token is for a different cafe' }
+
+  const { data: cafe } = await supabase
+    .from('cafes')
+    .select('reward_name')
+    .eq('id', card.cafe_id)
+    .single()
 
   await supabase
     .from('redemption_tokens')
@@ -88,6 +99,6 @@ export async function validateAndConsumeRedemptionToken(
     data: {},
     loyaltyCardId: data.loyalty_card_id,
     redemptionTokenId: data.id,
-    rewardName: card.cafes?.reward_name,
+    rewardName: cafe?.reward_name ?? '',
   }
 }

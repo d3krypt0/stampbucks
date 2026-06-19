@@ -32,13 +32,10 @@ export default function AdminSettingsPage() {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return
 
-    const updates: Record<string, unknown> = {
-      name,
-      primary_color: primaryColor,
-      secondary_color: secondaryColor,
-      stamps_required: stampsRequired,
-      reward_name: rewardName,
-    }
+    const updates: {
+      name: string; primary_color: string; secondary_color: string
+      stamps_required: number; reward_name: string; staff_pin_hash?: string
+    } = { name, primary_color: primaryColor, secondary_color: secondaryColor, stamps_required: stampsRequired, reward_name: rewardName }
 
     if (newPin.length === 4) {
       const res = await fetch('/api/admin/hash-pin', {

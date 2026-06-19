@@ -9,7 +9,7 @@ export default async function ScanPage({ params }: { params: Promise<{ token: st
   const cafe = await getCafeFromRequest()
   if (!cafe) redirect('/card')
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect(`/join?next=/scan/${token}`)
 

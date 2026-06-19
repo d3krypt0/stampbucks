@@ -6,7 +6,7 @@ import { hashPin } from '@/lib/pin'
 const schema = z.object({ pin: z.string().length(4).regex(/^\d{4}$/) })
 
 export async function POST(request: NextRequest) {
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
 

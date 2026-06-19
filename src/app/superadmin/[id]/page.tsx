@@ -17,7 +17,7 @@ export default async function ManageCafePage({ params }: { params: Promise<{ id:
   async function toggleActive() {
     'use server'
     const svc = createServiceClient()
-    await svc.from('cafes').update({ is_active: !cafe.is_active }).eq('id', id)
+    await svc.from('cafes').update({ is_active: !cafe!.is_active }).eq('id', id)
   }
 
   return (

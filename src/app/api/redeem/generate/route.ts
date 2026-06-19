@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
   const cafe = await getCafeFromRequest()
   if (!cafe) return NextResponse.json({ error: 'Cafe not found' }, { status: 401 })
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
 

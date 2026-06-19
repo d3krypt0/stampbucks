@@ -9,7 +9,7 @@ export default async function CardPage() {
   const cafe = await getCafeFromRequest()
   if (!cafe) return <p className="p-8 text-center">No loyalty program found at this address.</p>
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/join')
 

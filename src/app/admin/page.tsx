@@ -5,7 +5,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { getCafeFromRequest } from '@/lib/cafe-context'
 
 export default async function AdminPage() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/admin/login')
 
