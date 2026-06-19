@@ -22,7 +22,7 @@ export default async function SuperAdminPage() {
             className="bg-gray-800 rounded-xl p-4 flex justify-between items-center">
             <div>
               <p className="font-medium">{cafe.name}</p>
-              <p className="text-sm text-gray-400">{cafe.slug}.stampcard.app</p>
+              <p className="text-sm text-gray-400">{cafe.slug}.{process.env.NEXT_PUBLIC_APP_DOMAIN ?? 'stampbucks.app'}</p>
             </div>
             <span className={`text-xs px-2 py-1 rounded-full ${cafe.is_active ? 'bg-green-700' : 'bg-red-800'}`}>
               {cafe.is_active ? 'Active' : 'Paused'}

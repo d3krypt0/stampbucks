@@ -3,7 +3,7 @@ import { getCafeFromRequest } from '@/lib/cafe-context'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'StampCard',
+  title: 'Stampbucks',
   description: 'Digital loyalty cards for cafes',
   manifest: '/manifest.json',
 }

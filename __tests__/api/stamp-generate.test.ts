@@ -28,7 +28,7 @@ describe('POST /api/stamp/generate', () => {
 
   it('returns 401 when no cafe found', async () => {
     ;(getCafeFromRequest as jest.Mock).mockResolvedValue(null)
-    const req = new NextRequest('http://javahut.stampcard.app/api/stamp/generate', {
+    const req = new NextRequest('http://javahut.stampbucks.app/api/stamp/generate', {
       method: 'POST',
       body: JSON.stringify({ pin: '1234' }),
       headers: { 'content-type': 'application/json' },
@@ -42,7 +42,7 @@ describe('POST /api/stamp/generate', () => {
   it('returns 401 when PIN is wrong', async () => {
     ;(getCafeFromRequest as jest.Mock).mockResolvedValue(mockCafe)
     ;(verifyPin as jest.Mock).mockResolvedValue(false)
-    const req = new NextRequest('http://javahut.stampcard.app/api/stamp/generate', {
+    const req = new NextRequest('http://javahut.stampbucks.app/api/stamp/generate', {
       method: 'POST',
       body: JSON.stringify({ pin: '9999' }),
       headers: { 'content-type': 'application/json' },
@@ -57,7 +57,7 @@ describe('POST /api/stamp/generate', () => {
     ;(getCafeFromRequest as jest.Mock).mockResolvedValue(mockCafe)
     ;(verifyPin as jest.Mock).mockResolvedValue(true)
     ;(createStampToken as jest.Mock).mockResolvedValue('token-uuid-abc')
-    const req = new NextRequest('http://javahut.stampcard.app/api/stamp/generate', {
+    const req = new NextRequest('http://javahut.stampbucks.app/api/stamp/generate', {
       method: 'POST',
       body: JSON.stringify({ pin: '1234' }),
       headers: { 'content-type': 'application/json' },

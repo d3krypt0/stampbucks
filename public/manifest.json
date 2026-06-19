@@ -1,6 +1,6 @@
 {
-  "name": "StampCard",
-  "short_name": "StampCard",
+  "name": "Stampbucks",
+  "short_name": "Stampbucks",
   "start_url": "/card",
   "display": "standalone",
   "background_color": "#0f172a",

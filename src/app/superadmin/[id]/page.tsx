@@ -24,7 +24,7 @@ export default async function ManageCafePage({ params }: { params: Promise<{ id:
     <main className="min-h-screen bg-gray-950 text-white p-6">
       <Link href="/superadmin" className="text-gray-400 text-sm mb-4 block">← All cafes</Link>
       <h1 className="text-xl font-bold mb-1">{cafe.name}</h1>
-      <p className="text-gray-400 text-sm mb-6">{cafe.slug}.stampcard.app</p>
+      <p className="text-gray-400 text-sm mb-6">{cafe.slug}.{process.env.NEXT_PUBLIC_APP_DOMAIN ?? 'stampbucks.app'}</p>
 
       <div className="grid grid-cols-2 gap-3 mb-6">
         <div className="bg-gray-800 rounded-xl p-3 text-center">

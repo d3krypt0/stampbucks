@@ -34,7 +34,7 @@ export default function NewCafePage() {
           Subdomain slug (e.g. <code>javahut</code>)
           <input value={slug} onChange={e => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
             className="bg-gray-800 rounded-xl p-3" placeholder="javahut" />
-          <span className="text-xs text-gray-500">{slug || 'slug'}.stampcard.app</span>
+          <span className="text-xs text-gray-500">{slug || 'slug'}.{process.env.NEXT_PUBLIC_APP_DOMAIN ?? 'stampbucks.app'}</span>
         </label>
         <label className="flex flex-col gap-1 text-sm">
           Owner email (gets invite)
